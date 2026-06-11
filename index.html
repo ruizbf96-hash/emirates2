@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emirates Cabin Crew — English Test (entraînement)</title>
+<style>
+  :root{
+    --sand:#F2EBDD; --ink:#1A2A33; --deep:#0E2A33; --gold:#C7A14A;
+    --gold-soft:#E4D199; --teal:#1F5F66; --teal-deep:#163E44;
+    --paper:#FBF8F1; --line:#D9CEB6; --green:#2E7D5B; --red:#B23A3A;
+    --muted:#6B7A80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(199,161,74,.10), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(31,95,102,.12), transparent 45%),
+      var(--sand);
+    color:var(--ink); line-height:1.55; min-height:100vh;
+    padding:clamp(12px,3vw,32px);
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .masthead{text-align:center;margin-bottom:24px;padding-bottom:18px;border-bottom:2px solid var(--gold)}
+  .eyebrow{font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;
+    font-size:11px;color:var(--teal);font-weight:600;margin-bottom:10px}
+  .masthead h1{font-size:clamp(26px,6vw,40px);font-weight:400;color:var(--deep);letter-spacing:.01em;line-height:1.1}
+  .masthead h1 .em{font-style:italic;color:var(--gold);display:block;font-size:.6em;letter-spacing:.05em;margin-top:4px}
+  .sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--muted);margin-top:12px;letter-spacing:.04em}
+  .intro{background:rgba(31,95,102,.07);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;font-size:14px;margin-bottom:20px}
+  .intro b{color:var(--teal-deep)}
+  /* MODE TOGGLE */
+  .modepick{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;margin-bottom:22px;flex-wrap:wrap}
+  .toggle{display:inline-flex;align-items:center;gap:0;background:#e9e0c9;border-radius:30px;padding:4px;cursor:pointer;
+    border:1px solid var(--line);position:relative;min-width:200px;user-select:none}
+  .toggle .opt-l,.toggle .opt-r{flex:1;text-align:center;font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12.5px;padding:7px 10px;border-radius:26px;color:var(--muted);z-index:1;letter-spacing:.03em;transition:color .2s}
+  .toggle .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--teal);
+    border-radius:26px;transition:left .22s ease;color:#fff!important;display:flex;align-items:center;justify-content:center;
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;letter-spacing:.03em;font-weight:600}
+  .toggle.on .knob{left:calc(50%)}
+  .modelabel{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--muted);flex:1;min-width:180px}
+  .deck{display:flex;flex-direction:column;gap:16px;margin-top:4px}
+  .serie{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;
+    position:relative;overflow:hidden;transition:transform .18s ease, box-shadow .18s ease, border-color .18s;}
+  .serie:hover,.serie:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(14,42,51,.12);
+    border-color:var(--gold);outline:none}
+  .serie::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--gold),var(--teal))}
+  .serie .num{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.3em;
+    color:var(--teal);text-transform:uppercase;font-weight:600}
+  .serie h2{font-size:21px;font-weight:400;color:var(--deep);margin:6px 0 8px}
+  .serie .meta{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+  .serie .meta b{color:var(--teal-deep);font-weight:600}
+  /* QUIZ */
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .btn{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:24px;cursor:pointer;letter-spacing:.03em;transition:.15s}
+  .btn:hover{border-color:var(--gold);color:var(--teal-deep)}
+  .btn-primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .btn-primary:hover{background:var(--teal-deep);color:#fff}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed}
+  .progress-wrap{flex:1;height:7px;background:#e3dcca;border-radius:10px;overflow:hidden}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .3s}
+  .counter{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .timerbox{display:none;align-items:center;justify-content:center;gap:6px;font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:14px;font-weight:700;color:var(--teal-deep);background:var(--paper);border:1px solid var(--line);
+    border-radius:24px;padding:7px 13px;min-width:60px}
+  .timerbox.warn{color:#fff;background:var(--red);border-color:var(--red)}
+  .timerbox .tlabel{font-weight:400;font-size:11px;opacity:.8}
+  .qcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px);
+    box-shadow:0 6px 24px rgba(14,42,51,.07)}
+  .qtype{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--teal);font-weight:600;margin-bottom:16px}
+  .qtext{font-size:20px;color:var(--deep);margin-bottom:24px;line-height:1.5}
+  .qtext .gap{color:var(--gold);font-weight:700;letter-spacing:.06em}
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;text-align:left;width:100%;
+    background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:14px 16px;cursor:pointer;
+    display:flex;gap:12px;align-items:flex-start;transition:.14s;color:var(--ink)}
+  .opt:hover{border-color:var(--gold);background:#fffdf7}
+  .opt .key{font-weight:700;color:var(--teal);min-width:18px}
+  .opt.sel{border-color:var(--teal);background:rgba(31,95,102,.08)}
+  .opt.correct{border-color:var(--green);background:rgba(46,125,91,.14)}
+  .opt.wrong{border-color:var(--red);background:rgba(178,58,58,.12)}
+  .opt:disabled{cursor:default}
+  .feedback{margin-top:16px;font-size:14px;padding:14px 16px;border-radius:10px}
+  .feedback.ok{background:rgba(46,125,91,.10);border:1px solid var(--green);color:#1f5840}
+  .feedback.no{background:rgba(178,58,58,.08);border:1px solid var(--red);color:#7a2727}
+  .feedback .ftitle{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:12.5px;
+    letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .navrow{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}
+  /* RESULTS */
+  .scorecard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,38px);
+    text-align:center;box-shadow:0 8px 30px rgba(14,42,51,.1)}
+  .scorenum{font-size:clamp(48px,14vw,82px);color:var(--deep);line-height:1;font-weight:400}
+  .scorenum .slash{color:var(--gold)}
+  .scorepct{font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;letter-spacing:.06em;color:var(--teal-deep);
+    margin-top:8px;font-weight:600}
+  .verdict{font-style:italic;color:var(--muted);margin-top:14px;font-size:15.5px}
+  .ring{margin:6px auto 4px;display:block}
+  .review-h{font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+    font-size:12px;color:var(--teal);font-weight:600;margin:34px 0 8px;text-align:left;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .review-sub{font-size:13.5px;color:var(--muted);text-align:left;margin-bottom:18px}
+  .rev{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;
+    padding:16px 18px;margin-bottom:14px;text-align:left}
+  .rev .rqtype{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .rev .rq{font-size:16px;color:var(--deep);margin-bottom:12px}
+  .rev .rq b{color:var(--gold)}
+  .rev .line{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;margin:5px 0;display:flex;gap:8px}
+  .rev .lbl{min-width:96px;color:var(--muted);font-size:12.5px;letter-spacing:.03em}
+  .rev .your{color:var(--red);font-weight:600}
+  .rev .right{color:var(--green);font-weight:600}
+  .rev .exp{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);font-size:13.5px;color:#44535a;font-style:italic}
+  .allgood{background:rgba(46,125,91,.10);border:1px solid var(--green);border-radius:12px;padding:20px;
+    text-align:center;color:#1f5840;font-size:16px;margin-bottom:14px}
+  .foot{text-align:center;margin-top:36px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11.5px;
+    color:var(--muted);letter-spacing:.04em;line-height:1.7}
+  .hidden{display:none}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- MENU -->
+  <div id="menu">
+    <header class="masthead">
+      <div class="eyebrow">Recruitment Day · Preparation</div>
+      <h1>English Test — Cabin Crew<span class="em">Format réel Emirates · phrase à trou</span></h1>
+      <div class="sub">3 séries · 30 questions chacune · vocabulaire métier PNC</div>
+    </header>
+    <div class="intro">
+      Réplique du vrai test : <b>30 QCM « complétez le mot manquant »</b>, 4 options, une seule correcte.
+      Le vocabulaire porte sur le métier (sièges, bagages, sécurité, service, prépositions).
+      À la fin de chaque série : ton score et la <b>correction de chaque erreur avec explication</b>.
+    </div>
+    <div class="modepick">
+      <div class="toggle" id="modeToggle" tabindex="0" role="switch" aria-label="Changer de mode">
+        <span class="opt-l">Entraînement</span>
+        <span class="opt-r">Examen</span>
+        <span class="knob">Entraînement</span>
+      </div>
+      <span class="modelabel" id="modeLabel"></span>
+    </div>
+    <div class="deck" id="deck"></div>
+    <div class="foot">
+      Entraînement personnel — non affilié à Emirates. Le vrai test est administré en ligne (HireVue),
+      suivi d'un entretien vidéo. Bonne chance ! ✈
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="btn" id="backBtn">‹ Séries</button>
+      <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+      <div class="timerbox" id="timerBox"><span id="timerNum">30</span><span class="tlabel">s</span></div>
+      <div class="counter" id="counter">1 / 30</div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+    <div class="navrow">
+      <button class="btn btn-primary" id="nextBtn" disabled>Suivant ›</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="hidden"></div>
+</div>
+<script>
+// Emirates English Test — REAL format replica.
+// 3 séries de 30 "fill in the missing word" questions à choix multiple (4 options, 1 correcte).
+// Vocabulaire lié au métier de PNC (cabin crew). Difficulté croissante dans chaque série,
+// quelques questions bonus plus exigeantes. answer = index 0-based de la bonne réponse.
+// "___" marque le mot manquant dans la phrase.
+
+const TESTS = [
+  {
+    id: 1,
+    title: "Série 1 — Core service vocabulary",
+    level: "Fidèle au test · difficulté croissante",
+    questions: [
+      { q:"I'm sorry, but this seat is ___ for a passenger with reduced mobility.",
+        opts:["reserved","prohibited","obese","aware"], answer:0,
+        why:"« reserved » = réservé. « prohibited » (interdit) serait discriminatoire ici ; « obese »/« aware » n'ont aucun sens dans ce contexte." },
+      { q:"Please place your bag in the ___ compartment above your seat.",
+        opts:["baggage","overhead","open","this"], answer:1,
+        why:"Le coffre au-dessus du siège s'appelle « overhead compartment ». « baggage »/« this » sont grammaticalement faux ici." },
+      { q:"Could you please ___ your seatbelt? We are about to take off.",
+        opts:["attach","close","fasten","tie"], answer:2,
+        why:"Le collocatif fixe en aviation est « fasten your seatbelt »." },
+      { q:"This bar offers an impressive selection of hot and cold ___.",
+        opts:["images","aspects","tools","beverages"], answer:3,
+        why:"Dans un bar on sert des « beverages » (boissons). Les autres mots sont hors contexte." },
+      { q:"You asked me to tell you when the lavatory is ___, and now it is — you may use it.",
+        opts:["preoccupied","vacant","dirty","malfunctioning"], answer:1,
+        why:"« vacant » = libre. Les autres (occupé, sale, en panne) contredisent « you may use it »." },
+      { q:"Smoking is strictly prohibited on board, including in the ___.",
+        opts:["aircraft","forbidden","afternoon","lavatory"], answer:3,
+        why:"« including » introduit un lieu précis : le « lavatory » (toilettes). « aircraft » serait redondant." },
+      { q:"Before take-off, please make sure your tray table is ___ and locked.",
+        opts:["stowed","thrown","opened","removed"], answer:0,
+        why:"On demande aux passagers de « stow » (ranger/replier) la tablette avant le décollage." },
+      { q:"We will begin ___ in approximately ten minutes, so please return to your seat.",
+        opts:["landing","boarding","cooking","cleaning"], answer:0,
+        why:"On demande de regagner son siège juste avant l'atterrissage : « landing »." },
+      { q:"The captain has switched ___ the seatbelt sign; you may now move around the cabin.",
+        opts:["on","up","off","over"], answer:2,
+        why:"« switched off » = éteint. Si le signe est éteint, on peut se déplacer." },
+      { q:"This suitcase is above the allowed weight, so you will be charged an ___ fee.",
+        opts:["luggage","minimal","overweight","empty"], answer:2,
+        why:"Bagage trop lourd → « overweight fee » (frais d'excédent). « luggage fee » serait trop général." },
+      { q:"All passengers must ___ with the crew's safety instructions at all times.",
+        opts:["argue","comply","refuse","compete"], answer:1,
+        why:"« comply with » = se conformer à. Les autres contredisent le respect des consignes." },
+      { q:"For your safety, please keep your seatbelt ___ even when seated.",
+        opts:["loose","fastened","removed","broken"], answer:1,
+        why:"On garde la ceinture « fastened » (attachée) pour la sécurité." },
+      { q:"The seat next to the window is currently ___, so you may move there.",
+        opts:["occupied","reserved","vacant","crowded"], answer:2,
+        why:"« vacant » = inoccupé, donc on peut s'y installer." },
+      { q:"Our crew will come ___ the cabin shortly to serve drinks and snacks.",
+        opts:["through","under","against","below"], answer:0,
+        why:"« come through the cabin » = passer dans la cabine. Collocatif naturel." },
+      { q:"In the event of an emergency, floor lighting will guide you to the nearest ___.",
+        opts:["window","exit","seat","galley"], answer:1,
+        why:"On guide les passagers vers la sortie la plus proche : « exit »." },
+      { q:"Please switch your electronic devices to ___ mode during the flight.",
+        opts:["loud","flight","sleep","silent"], answer:1,
+        why:"En avion on active le « flight mode » (mode avion) sur les appareils." },
+      { q:"Could I ___ you a hot towel before the meal service, sir?",
+        opts:["offer","throw","demand","forbid"], answer:0,
+        why:"« offer » = proposer poliment. Registre de service approprié." },
+      { q:"We apologise for the ___; your flight will now depart at 15:40 instead of 14:00.",
+        opts:["arrival","delay","boarding","meal"], answer:1,
+        why:"Un départ repoussé = un « delay » (retard)." },
+      { q:"Please ensure your seat is in the ___ position for take-off and landing.",
+        opts:["reclined","upright","folded","lowered"], answer:1,
+        why:"Le siège doit être « upright » (redressé) au décollage et à l'atterrissage." },
+      { q:"This passenger has a connecting ___ to Paris, so he must disembark first.",
+        opts:["meal","flight","seat","gate"], answer:1,
+        why:"« connecting flight » = vol de correspondance." },
+      { q:"Cabin crew, please prepare the doors for ___ and cross-check.",
+        opts:["service","departure","arrival","cleaning"], answer:1,
+        why:"L'annonce standard est « prepare doors for departure and cross-check »." },
+      { q:"I'm afraid we have ___ of the chicken; would the beef be acceptable instead?",
+        opts:["run out","run over","run away","run into"], answer:0,
+        why:"« run out of » = être à court de. Phrasal verb idiomatique." },
+      { q:"Please do not ___ the aisle, as it must stay clear for safety.",
+        opts:["clean","block","cross","open"], answer:1,
+        why:"« block the aisle » = obstruer l'allée, ce qu'il faut éviter." },
+      { q:"For take-off, please stow your bag ___ the seat in front of you.",
+        opts:["above","under","beside","behind"], answer:1,
+        why:"Les petits sacs vont « under the seat in front of you »." },
+      { q:"The flight attendant kindly asked the passenger to lower his ___ during the night flight.",
+        opts:["voice","seat","meal","bag"], answer:0,
+        why:"« lower your voice » = baisser le ton, par courtoisie pour les autres la nuit." },
+      { q:"We offer a range of ___ meals, including vegetarian and gluten-free options.",
+        opts:["special","strange","cheap","extra"], answer:0,
+        why:"« special meals » est le terme officiel pour les repas spécifiques (végétarien, sans gluten…)." },
+      { q:"Sir, for everyone's safety, I must ask you to ___ to your seat now.",
+        opts:["return","retire","remove","reply"], answer:0,
+        why:"« return to your seat » = regagner votre place." },
+      { q:"The overhead bins are full; we will need to ___ your bag in the hold.",
+        opts:["check","cook","cancel","clean"], answer:0,
+        why:"« check a bag » = enregistrer un bagage en soute." },
+      { q:"Bonus — A passenger feeling unwell may press the ___ button to call for assistance.",
+        opts:["call","horn","panic","reset"], answer:0,
+        why:"« call button » (ou call bell) sert à appeler le personnel de cabine." },
+      { q:"Bonus — Please remain seated until the aircraft has come to a ___ stop.",
+        opts:["sudden","complete","short","quick"], answer:1,
+        why:"L'annonce standard est « until the aircraft has come to a complete stop »." }
+    ]
+  },
+  {
+    id: 2,
+    title: "Série 2 — Passengers & situations",
+    level: "Contexte + quelques bonus plus durs",
+    questions: [
+      { q:"The passenger was very ___ when he discovered his luggage had been left behind.",
+        opts:["delighted","upset","relieved","grateful"], answer:1,
+        why:"Perdre son bagage rend « upset » (contrarié). Les autres sont positifs." },
+      { q:"Please remain ___ during turbulence and keep your seatbelt fastened.",
+        opts:["standing","seated","awake","silent"], answer:1,
+        why:"Pendant des turbulences on reste « seated » (assis), ceinture attachée." },
+      { q:"Our priority is the safety and ___ of every passenger on board.",
+        opts:["comfort","profit","speed","weight"], answer:0,
+        why:"La mission du PNC : « safety and comfort » des passagers." },
+      { q:"I'll be happy to ___ you find your seat, madam. May I see your boarding pass?",
+        opts:["assist","ignore","delay","refuse"], answer:0,
+        why:"« assist » = aider. Registre de service." },
+      { q:"Due to bad weather, the flight has been ___ until tomorrow morning.",
+        opts:["postponed","promoted","prevented","produced"], answer:0,
+        why:"Un vol reporté est « postponed »." },
+      { q:"Could you please ___ so the passenger behind you has more space?",
+        opts:["recline less","recline more","remove","rotate"], answer:0,
+        why:"Pour donner de l'espace à l'arrière, on demande poliment de « recline less » (incliner moins)." },
+      { q:"The crew remained completely ___ while reassuring the nervous passengers.",
+        opts:["panicked","calm","absent","confused"], answer:1,
+        why:"Le professionnalisme exige de rester « calm » (calme)." },
+      { q:"This medication must be kept in your ___ baggage, not in the hold.",
+        opts:["heavy","carry-on","lost","extra"], answer:1,
+        why:"« carry-on baggage » = bagage à main, où l'on garde les médicaments." },
+      { q:"We kindly ask passengers to ___ the safety demonstration carefully.",
+        opts:["ignore","watch","skip","record"], answer:1,
+        why:"On demande de « watch » (regarder) la démonstration de sécurité." },
+      { q:"The senior crew member will ___ the team during the pre-flight meeting.",
+        opts:["brief","blame","block","borrow"], answer:0,
+        why:"« brief the team » = informer/briefer l'équipe." },
+      { q:"I'm sorry for the inconvenience; let me ___ a solution for you right away.",
+        opts:["find","forbid","forget","forgive"], answer:0,
+        why:"« find a solution » = trouver une solution. Réponse orientée service." },
+      { q:"All electronic devices must be ___ during take-off and landing.",
+        opts:["switched off","turned up","plugged in","broken down"], answer:0,
+        why:"« switched off » convient au contexte décollage/atterrissage." },
+      { q:"The passenger requested a ___ of water to take his tablets.",
+        opts:["slice","glass","plate","bowl"], answer:1,
+        why:"On boit un « glass of water » (verre d'eau)." },
+      { q:"Please keep the aisle ___ at all times in case of an emergency evacuation.",
+        opts:["blocked","clear","closed","full"], answer:1,
+        why:"L'allée doit rester « clear » (dégagée) pour une évacuation." },
+      { q:"The cabin crew distributed ___ forms to passengers before arrival.",
+        opts:["immigration","imagination","information","imitation"], answer:0,
+        why:"Avant l'arrivée, on distribue les « immigration forms » (formulaires d'immigration)." },
+      { q:"Sir, I must ___ you that smoking on board is a serious offence.",
+        opts:["remind","remember","remove","return"], answer:0,
+        why:"« remind someone that… » = rappeler à quelqu'un que…" },
+      { q:"Our flight time today is ___ seven hours and twenty minutes.",
+        opts:["approximately","accurately","apparently","absolutely"], answer:0,
+        why:"« approximately » = environ. Usage standard pour une durée de vol." },
+      { q:"The passenger felt ___ after the long flight across several time zones.",
+        opts:["jet-lagged","jet-set","jet-black","jet-speed"], answer:0,
+        why:"« jet-lagged » = décalé/fatigué par le décalage horaire." },
+      { q:"Could you please ___ your tray table so I can collect your rubbish?",
+        opts:["fold up","fold down","break","push"], answer:0,
+        why:"« fold up the tray table » = replier la tablette." },
+      { q:"We are now ready to ___ passengers travelling with small children.",
+        opts:["board","bored","broad","aboard"], answer:0,
+        why:"« board passengers » = faire embarquer. Attention à l'homophone « aboard »." },
+      { q:"The captain apologised for the turbulence, which was caused by an air ___.",
+        opts:["pocket","packet","bucket","ticket"], answer:0,
+        why:"« air pocket » = trou d'air, cause de turbulences." },
+      { q:"Please ensure your hand luggage does not ___ the maximum size allowed.",
+        opts:["exceed","expect","explain","expand"], answer:0,
+        why:"« exceed » = dépasser (la taille maximale autorisée)." },
+      { q:"The flight attendant gently ___ the crying baby's mother during boarding.",
+        opts:["reassured","refused","reduced","rejected"], answer:0,
+        why:"« reassured » = rassura. Comportement attendu d'un PNC." },
+      { q:"Meals will be ___ shortly after we reach our cruising altitude.",
+        opts:["served","saved","solved","sold"], answer:0,
+        why:"« meals will be served » = les repas seront servis." },
+      { q:"For hygiene reasons, please do not ___ the lavatory while the sign is on.",
+        opts:["use","reuse","abuse","refuse"], answer:0,
+        why:"« do not use the lavatory » quand le signe est allumé." },
+      { q:"The passenger in 14C asked to be ___ to a quieter part of the cabin.",
+        opts:["relocated","reduced","returned","refunded"], answer:0,
+        why:"« relocated » = déplacé vers un autre siège." },
+      { q:"Thank you for flying with us; we hope you had a ___ journey.",
+        opts:["pleasant","present","patient","pleasing"], answer:0,
+        why:"« a pleasant journey » = un voyage agréable. Formule de politesse standard." },
+      { q:"Bonus — The cabin crew had to ___ a dispute between two passengers calmly.",
+        opts:["defuse","refuse","confuse","accuse"], answer:0,
+        why:"« defuse a dispute » = désamorcer un conflit." },
+      { q:"Bonus — Passengers with ___ flights should follow the transfer signs after landing.",
+        opts:["onward","upward","inward","awkward"], answer:0,
+        why:"« onward flight » = vol suivant/de continuation." },
+      { q:"Bonus — The crew carried out a final ___ of the cabin before landing.",
+        opts:["check","cheque","chunk","chalk"], answer:0,
+        why:"« final check » = dernière vérification de la cabine avant l'atterrissage." }
+    ]
+  },
+  {
+    id: 3,
+    title: "Série 3 — Safety, grammar & nuance",
+    level: "Plus exigeant (prépositions, nuances)",
+    questions: [
+      { q:"Please ensure all baggage is stowed ___ before we begin our descent.",
+        opts:["securely","security","secured","secure"], answer:0,
+        why:"On a besoin d'un adverbe pour modifier « stowed » : « securely » (de façon sûre)." },
+      { q:"Passengers are requested to refrain ___ using mobile phones during take-off.",
+        opts:["of","from","to","with"], answer:1,
+        why:"« refrain from doing something » = s'abstenir de. La préposition correcte est « from »." },
+      { q:"Had the crew not reacted so quickly, the situation ___ much worse.",
+        opts:["will be","would have been","is","had been"], answer:1,
+        why:"Conditionnel inversé à valeur passée : « would have been »." },
+      { q:"The life vest is located ___ your seat; please do not inflate it inside the cabin.",
+        opts:["beneath","between","beyond","besides"], answer:0,
+        why:"« beneath your seat » = sous votre siège (où se trouve le gilet de sauvetage)." },
+      { q:"In case ___ an emergency, oxygen masks will drop automatically from above.",
+        opts:["off","of","on","in"], answer:1,
+        why:"« in case of an emergency » = en cas d'urgence. Locution figée avec « of »." },
+      { q:"You are required to fasten your own mask before ___ others.",
+        opts:["assist","assisting","to assist","assisted"], answer:1,
+        why:"Après « before » (préposition), on utilise le gérondif : « assisting »." },
+      { q:"Should you ___ any assistance during the flight, please press the call button.",
+        opts:["require","required","requiring","requires"], answer:0,
+        why:"Conditionnel inversé « Should you + base verbale » : « require »." },
+      { q:"The crew is responsible ___ the safety of everyone on board.",
+        opts:["of","for","to","with"], answer:1,
+        why:"« responsible for » = responsable de. Préposition fixe." },
+      { q:"Passengers must remain seated ___ the seatbelt sign is switched off.",
+        opts:["until","unless","although","despite"], answer:0,
+        why:"« until » = jusqu'à ce que ; on reste assis jusqu'à l'extinction du signe." },
+      { q:"This exit is ___ use only in an emergency; do not open it otherwise.",
+        opts:["to","for","by","at"], answer:1,
+        why:"« for use only in an emergency » = à n'utiliser qu'en cas d'urgence." },
+      { q:"Neither the food nor the drinks ___ included in the ticket price.",
+        opts:["is","are","was","be"], answer:1,
+        why:"Avec « neither…nor », le verbe s'accorde au sujet le plus proche (the drinks, pluriel) : « are »." },
+      { q:"The passenger insisted that his complaint ___ recorded immediately.",
+        opts:["is","was","be","were"], answer:2,
+        why:"Subjonctif après « insist that » : forme de base « be »." },
+      { q:"We would be grateful if you ___ seats with the passenger beside you.",
+        opts:["swap","swapped","will swap","swapping"], answer:1,
+        why:"Après « if » dans une demande polie hypothétique, on emploie le prétérit : « swapped »." },
+      { q:"Cabin crew are trained to deal ___ a wide range of in-flight emergencies.",
+        opts:["of","with","to","for"], answer:1,
+        why:"« deal with » = gérer/faire face à. Préposition fixe." },
+      { q:"Not only ___ the flight delayed, but the meal service was also cancelled.",
+        opts:["the flight was","was the flight","the flight is","flight was"], answer:1,
+        why:"Après « Not only » en tête de phrase, inversion : « was the flight »." },
+      { q:"Please be ___ that the floor may be slippery near the galley.",
+        opts:["awake","aware","away","alike"], answer:1,
+        why:"« be aware that… » = soyez conscient que…" },
+      { q:"The seatbelt sign has been turned on ___ expected turbulence.",
+        opts:["because","due to","so that","in order"], answer:1,
+        why:"« due to » est suivi d'un nom (« expected turbulence ») ; « because » exigerait une proposition complète." },
+      { q:"Could you tell me where ___ , please?",
+        opts:["is my gate","my gate is","my gate","is gate"], answer:1,
+        why:"Question indirecte : ordre sujet + verbe (« my gate is »)." },
+      { q:"All passengers are kindly asked to ___ off their seatbelts before leaving.",
+        opts:["take","make","get","do"], answer:0,
+        why:"« take off your seatbelt » = détacher/enlever la ceinture." },
+      { q:"The aircraft cannot depart ___ all passengers are seated and belted.",
+        opts:["until","since","during","while"], answer:0,
+        why:"« until » : l'avion ne part pas avant que tous soient assis." },
+      { q:"I apologise ___ the delay and thank you for your patience.",
+        opts:["of","for","to","about"], answer:1,
+        why:"« apologise for something » = s'excuser de quelque chose." },
+      { q:"The new crew member quickly got ___ to the long-haul schedule.",
+        opts:["use","used","using","uses"], answer:1,
+        why:"« get used to + nom/-ing » = s'habituer à. La forme correcte est « used »." },
+      { q:"Passengers travelling ___ infants should request a bassinet in advance.",
+        opts:["by","with","of","at"], answer:1,
+        why:"« travelling with infants » = voyageant avec des nourrissons." },
+      { q:"The captain announced that we ___ shortly be landing in Dubai.",
+        opts:["will","would","shall","were"], answer:1,
+        why:"Discours rapporté : « will » devient « would » après « announced that »." },
+      { q:"It is essential that every crew member ___ familiar with the safety procedures.",
+        opts:["is","are","be","being"], answer:2,
+        why:"Subjonctif après « it is essential that » : « be »." },
+      { q:"Please hand ___ any duty-free items you wish to purchase before landing.",
+        opts:["over","off","in","up"], answer:0,
+        why:"« hand over » = remettre/tendre. Phrasal verb adapté ici." },
+      { q:"The harder the crew worked, the ___ the service became.",
+        opts:["smooth","smoother","smoothest","smoothly"], answer:1,
+        why:"Structure « the + comparatif … the + comparatif » : « the smoother »." },
+      { q:"Bonus — Hardly ___ the announcement finished when the passengers began to applaud.",
+        opts:["had","has","did","was"], answer:0,
+        why:"Inversion après « Hardly » : « Hardly had + sujet + participe passé »." },
+      { q:"Bonus — The crew handled the medical emergency with remarkable ___.",
+        opts:["composure","composer","composition","compost"], answer:0,
+        why:"« composure » = sang-froid/maîtrise de soi." },
+      { q:"Bonus — Under no circumstances ___ a passenger open an emergency door in flight.",
+        opts:["should","they should","may they","they"], answer:0,
+        why:"Après « Under no circumstances » en tête, inversion : « should a passenger »." }
+    ]
+  }
+];
+</script>
+<script>
+(function(){
+  "use strict";
+  const KEYS=["A","B","C","D"];
+  const menu=document.getElementById("menu");
+  const quiz=document.getElementById("quiz");
+  const results=document.getElementById("results");
+  const deck=document.getElementById("deck");
+  const qcard=document.getElementById("qcard");
+  const bar=document.getElementById("bar");
+  const counter=document.getElementById("counter");
+  const nextBtn=document.getElementById("nextBtn");
+  const backBtn=document.getElementById("backBtn");
+  const timerBox=document.getElementById("timerBox");
+  const timerNum=document.getElementById("timerNum");
+  const modeLabel=document.getElementById("modeLabel");
+
+  let current=null;     // test object
+  let idx=0;            // question index
+  let answers=[];       // chosen index per question (or null)
+  let locked=[];        // whether a question is locked (answered/expired) in exam mode
+  let examMode=false;   // chrono on/off
+  let tId=null;         // interval id
+  let remaining=30;     // seconds left on current question
+  const PER_Q=30;
+
+  // ---- BUILD MENU ----
+  function buildMenu(){
+    deck.innerHTML="";
+    TESTS.forEach((t,i)=>{
+      const card=document.createElement("div");
+      card.className="serie";
+      card.tabIndex=0; card.setAttribute("role","button");
+      card.innerHTML=
+        '<div class="num">Série 0'+t.id+'</div>'+
+        '<h2>'+t.title.replace(/^Série \d+ — /,'')+'</h2>'+
+        '<div class="meta"><span>'+t.level+'</span>'+
+        '<span><b>'+t.questions.length+'</b> questions · format phrase à trou</span></div>';
+      card.addEventListener("click",()=>startTest(i));
+      card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();startTest(i);}});
+      deck.appendChild(card);
+    });
+  }
+
+  // ---- MODE TOGGLE on menu ----
+  const modeToggle=document.getElementById("modeToggle");
+  function refreshModeUI(){
+    if(examMode){
+      modeToggle.classList.add("on");
+      modeToggle.querySelector(".knob").textContent="Examen";
+      modeLabel.textContent="Mode examen : 30 s/question, pas de retour en arrière.";
+    } else {
+      modeToggle.classList.remove("on");
+      modeToggle.querySelector(".knob").textContent="Entraînement";
+      modeLabel.textContent="Mode entraînement : à ton rythme, navigation libre.";
+    }
+  }
+  modeToggle.addEventListener("click",()=>{ examMode=!examMode; refreshModeUI(); });
+  modeToggle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();examMode=!examMode;refreshModeUI();}});
+
+  // ---- START ----
+  function startTest(i){
+    current=TESTS[i]; idx=0;
+    answers=new Array(current.questions.length).fill(null);
+    locked=new Array(current.questions.length).fill(false);
+    menu.classList.add("hidden"); results.classList.add("hidden");
+    quiz.classList.remove("hidden");
+    timerBox.style.display = examMode ? "flex" : "none";
+    window.scrollTo(0,0); render();
+  }
+
+  // ---- TIMER ----
+  function clearTimer(){ if(tId){clearInterval(tId); tId=null;} }
+  function startTimer(){
+    clearTimer();
+    if(!examMode) return;
+    remaining=PER_Q; updateTimer();
+    tId=setInterval(()=>{
+      remaining--; updateTimer();
+      if(remaining<=0){
+        clearTimer();
+        locked[idx]=true;       // time up: lock, keep whatever (maybe null)
+        advance();
+      }
+    },1000);
+  }
+  function updateTimer(){
+    timerNum.textContent=remaining;
+    timerBox.classList.toggle("warn", remaining<=10);
+  }
+
+  // ---- RENDER ----
+  function render(){
+    const q=current.questions[idx];
+    const total=current.questions.length;
+    counter.textContent=(idx+1)+" / "+total;
+    bar.style.width=(idx/total*100)+"%";
+
+    const isLocked = examMode && locked[idx];
+    // build sentence with highlighted gap
+    const sentence = escapeHtml(q.q).replace("___",'<span class="gap">_____</span>');
+    let html='<div class="qtype">Complétez la phrase</div>';
+    html+='<div class="qtext">'+sentence+'</div><div class="opts">';
+    q.opts.forEach((o,oi)=>{
+      let cls="opt";
+      if(answers[idx]===oi) cls+=" sel";
+      if(isLocked){
+        if(oi===q.answer) cls+=" correct";
+        else if(answers[idx]===oi) cls+=" wrong";
+      }
+      html+='<button class="'+cls+'" data-oi="'+oi+'" '+(isLocked?'disabled':'')+'>'+
+            '<span class="key">'+KEYS[oi]+'</span><span>'+escapeHtml(o)+'</span></button>';
+    });
+    html+='</div>';
+    if(isLocked){
+      const ok=answers[idx]===q.answer;
+      html+='<div class="feedback '+(ok?'ok':'no')+' show"><span class="ftitle">'+
+            (ok?'Correct':(answers[idx]===null?'Temps écoulé':'Incorrect'))+'</span>'+
+            escapeHtml(q.why)+'</div>';
+    }
+    qcard.innerHTML=html;
+
+    qcard.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        if(examMode && locked[idx]) return;
+        answers[idx]=parseInt(btn.dataset.oi,10);
+        if(examMode){
+          // lock immediately, show feedback, auto-advance shortly
+          locked[idx]=true; clearTimer(); render();
+          setTimeout(advance, 1100);
+        } else {
+          qcard.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+          btn.classList.add("sel");
+          nextBtn.disabled=false;
+        }
+      });
+    });
+
+    // nav buttons
+    if(examMode){
+      nextBtn.style.display="none";
+    } else {
+      nextBtn.style.display="inline-block";
+      nextBtn.disabled=answers[idx]===null;
+      nextBtn.textContent = idx===total-1 ? "Terminer ✓" : "Suivant ›";
+    }
+    startTimer();
+  }
+
+  function advance(){
+    const total=current.questions.length;
+    if(idx>=total-1){ showResults(); }
+    else { idx++; render(); window.scrollTo(0,0); }
+  }
+
+  nextBtn.addEventListener("click",()=>{
+    if(examMode) return;
+    if(answers[idx]===null) return;
+    advance();
+  });
+  backBtn.addEventListener("click",()=>{
+    if(confirm("Revenir au menu ? Ta progression sur cette série sera perdue.")){
+      clearTimer();
+      quiz.classList.add("hidden"); menu.classList.remove("hidden");
+      window.scrollTo(0,0);
+    }
+  });
+
+  // ---- RESULTS ----
+  function showResults(){
+    clearTimer();
+    quiz.classList.add("hidden");
+    const total=current.questions.length;
+    let score=0;
+    current.questions.forEach((q,i)=>{ if(answers[i]===q.answer) score++; });
+    const pct=Math.round(score/total*100);
+    const wrong=current.questions
+      .map((q,i)=>({q,i,chosen:answers[i]}))
+      .filter(o=>o.chosen!==o.q.answer);
+
+    let verdict;
+    if(pct>=90) verdict="Excellent — bien au-dessus de la barre.";
+    else if(pct>=75) verdict="Très bien — dans la zone de réussite.";
+    else if(pct>=60) verdict="Correct — quelques points à consolider.";
+    else verdict="À retravailler — revois les corrections puis recommence.";
+
+    const r=52, c=2*Math.PI*r, off=c*(1-pct/100);
+    let html='<div class="scorecard">';
+    html+='<svg class="ring" width="140" height="140" viewBox="0 0 140 140">'+
+      '<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#e3dcca" stroke-width="11"/>'+
+      '<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#1F5F66" stroke-width="11" '+
+      'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" '+
+      'transform="rotate(-90 70 70)"/></svg>';
+    html+='<div class="scorenum">'+score+'<span class="slash"> / </span>'+total+'</div>';
+    html+='<div class="scorepct">'+pct+'% de réussite'+(examMode?' · mode examen':'')+'</div>';
+    html+='<div class="verdict">'+verdict+'</div>';
+    html+='<div class="navrow" style="justify-content:center;margin-top:24px">'+
+      '<button class="btn" id="retry">↻ Refaire cette série</button>'+
+      '<button class="btn btn-primary" id="toMenu">Autres séries ›</button></div>';
+
+    if(wrong.length===0){
+      html+='<div class="review-h">Correction</div>';
+      html+='<div class="allgood">🎉 Sans faute ! Aucune erreur à corriger.</div>';
+    } else {
+      html+='<div class="review-h">Réponses à revoir — '+wrong.length+' erreur'+(wrong.length>1?'s':'')+'</div>';
+      html+='<div class="review-sub">Pour chaque question manquée : ta réponse, la bonne réponse, et l\'explication.</div>';
+      wrong.forEach(o=>{
+        const q=o.q;
+        const sentence=escapeHtml(q.q).replace("___",'<b>_____</b>');
+        const yourTxt=o.chosen===null?"(aucune réponse / temps écoulé)":KEYS[o.chosen]+". "+q.opts[o.chosen];
+        const rightTxt=KEYS[q.answer]+". "+q.opts[q.answer];
+        html+='<div class="rev"><div class="rqtype">Question '+(o.i+1)+'</div>';
+        html+='<div class="rq">'+sentence+'</div>';
+        html+='<div class="line"><span class="lbl">Ta réponse</span><span class="your">'+escapeHtml(yourTxt)+'</span></div>';
+        html+='<div class="line"><span class="lbl">Bonne réponse</span><span class="right">'+escapeHtml(rightTxt)+'</span></div>';
+        html+='<div class="exp">'+escapeHtml(q.why)+'</div></div>';
+      });
+    }
+    html+='<div class="foot">Vise 90 %+ en mode examen avant le jour J. Refais les séries plusieurs fois.</div>';
+    html+='</div>';
+
+    results.innerHTML=html;
+    results.classList.remove("hidden");
+    window.scrollTo(0,0);
+    document.getElementById("retry").addEventListener("click",()=>{ startTest(TESTS.indexOf(current)); });
+    document.getElementById("toMenu").addEventListener("click",()=>{
+      results.classList.add("hidden"); menu.classList.remove("hidden");
+      buildMenu(); refreshModeUI(); window.scrollTo(0,0);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  buildMenu();
+  refreshModeUI();
+})();
+</script>
+</body>
+</html>
